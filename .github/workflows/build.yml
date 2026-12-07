@@ -1,0 +1,19 @@
+name: C++ build and smoke test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -std=c++11 -Wall -Wextra -Werror -pedantic main.cpp -o rps
+      - name: Check invalid inputs and clean exit
+        run: |
+          printf 'abc\n9\n0\n' | ./rps > output.txt
+          grep -q "Please enter a number from 0 to 3" output.txt
+          grep -q "Invalid choice" output.txt
+          grep -q "Final score: 0 wins | 0 losses | 0 ties" output.txt
